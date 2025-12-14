@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Think Big Start Small – Launching Soon</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: #f5b400; /* ORIGINAL TBSS YELLOW */
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  text-align: center;
+  padding: 20px;
+  max-width: 420px;
+}
+
+/* LOGO */
+.logo {
+  width: 220px;
+  margin-bottom: 25px;
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0); }
+}
+
+h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #000;
+}
+
+p {
+  font-size: 0.95rem;
+  margin: 10px 0 25px;
+  color: #111;
+}
+
+/* COUNTDOWN */
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.box {
+  background: #000;
+  color: #f5b400;
+  padding: 14px;
+  border-radius: 12px;
+  min-width: 70px;
+}
+
+.box span {
+  font-size: 1.6rem;
+  font-weight: 700;
+  display: block;
+}
+
+/* EMAIL FORM */
+form {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+input {
+  padding: 12px;
+  border-radius: 25px;
+  border: none;
+  outline: none;
+  width: 65%;
+}
+
+button {
+  padding: 12px 20px;
+  border-radius: 25px;
+  border: none;
+  background: #000;
+  color: #f5b400;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+.footer {
+  margin-top: 25px;
+  font-size: 0.75rem;
+  color: #111;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <!-- ✅ LOGO (MUST BE EXACT NAME) -->
+  <img src="TBSS Logo plain.png" alt="TBSS Logo" class="logo">
+
+  <h1>Launching Soon</h1>
+  <p>Think Big. Start Small.</p>
+
+  <div class="countdown">
+    <div class="box"><span id="days">00</span>Days</div>
+    <div class="box"><span id="hours">00</span>Hours</div>
+    <div class="box"><span id="minutes">00</span>Min</div>
+    <div class="box"><span id="seconds">00</span>Sec</div>
+  </div>
+
+  <form action="https://formspree.io/f/YOUR_ID" method="POST">
+    <input type="email" name="email" placeholder="Enter your email" required>
+    <button type="submit">Notify Me</button>
+  </form>
+
+  <div class="footer">
+    © Think Big Start Small
+  </div>
+
+</div>
+
+<script>
+const launchDate = new Date("2026-08-28T00:00:00").getTime();
+
+setInterval(() => {
+  const now = new Date().getTime();
+  const d = launchDate - now;
+
+  document.getElementById("days").innerText = Math.floor(d / (1000*60*60*24));
+  document.getElementById("hours").innerText = Math.floor((d / (1000*60*60)) % 24);
+  document.getElementById("minutes").innerText = Math.floor((d / (1000*60)) % 60);
+  document.getElementById("seconds").innerText = Math.floor((d / 1000) % 60);
+}, 1000);
+</script>
+
+</body>
+</html>
